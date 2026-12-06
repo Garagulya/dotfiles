@@ -37,6 +37,7 @@ cask 'antigravity-cli'      # Antigravity CLI agent
 cask 'claude'               # AI assistant
 cask 'claude-code@latest'   # Claude Code CLI
 cask 'cleanshot'            # Screenshots and screen recording
+cask 'codex'                # OpenAI Codex CLI
 cask 'cork'                 # GUI companion app for Homebrew
 cask 'daisydisk'
 cask 'devutils'             # Offline developer toolbox
