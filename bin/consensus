@@ -93,6 +93,11 @@ review() {
 }
 
 synthesize() {   # by the model named, or else the one whose turn it is
+  if [[ -e $P/30-consensus.md ]]; then
+    echo "Synthesis: already done, nothing to do (30-consensus.md, by $(awk '/^model: / { print $2; exit }' "$P/30-consensus.md"))"
+    echo "  For a new one, rename it first: mv 30-consensus.md 30-consensus-<note>.md"
+    return 0
+  fi
   local m=${1:-$(next_synthesizer)} o
   [[ " ${MODELS[*]} " == *" $m "* ]] || die "unknown model '$m'; pick one of: ${MODELS[*]}"
   for o in "${MODELS[@]}"; do need "10-$o.md"; done
