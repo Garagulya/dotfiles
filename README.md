@@ -15,6 +15,7 @@ Based on [Dries Vints's dotfiles](https://github.com/driesvints/dotfiles).
 | `.macos` | macOS settings (Dock, Finder, keyboard, languages) |
 | `ssh/config` | SSH through the 1Password agent |
 | `git/config`, `git/ignore` | Git settings, and files git ignores in every repo |
+| `bin/` | My scripts, on the PATH. `consensus`: several AIs weigh in on a decision, then I decide |
 
 ## Set up a new Mac
 

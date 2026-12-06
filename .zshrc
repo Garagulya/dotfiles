@@ -21,6 +21,9 @@ export PATH="$PATH:$ANDROID_HOME/platform-tools"
 # Path to your dotfiles
 export DOTFILES="$HOME/.dotfiles"
 
+# My own scripts (bin/ in the dotfiles)
+export PATH="$DOTFILES/bin:$PATH"
+
 # Locale (LANG sets every LC_* category)
 export LANG="en_US.UTF-8"
 
