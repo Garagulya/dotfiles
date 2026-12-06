@@ -6,7 +6,7 @@
 #   consensus run <project>                  every step still missing, in order
 #   consensus propose <project>              round 1, blind:      10-<model>.md
 #   consensus review <project>               round 2, anonymous:  20-<model>.md
-#   consensus synthesize <project> [model]   weighs everything:   30-consensus.md
+#   consensus synthesize <project> [model]   weighs everything:   30-consensus.md (rotates)
 #   consensus test                           check each CLI: headless, web search, no file access
 #
 # Each model runs in a fresh empty folder with web tools only and gets its input as text;
@@ -17,7 +17,6 @@ set -u
 
 DIR="${CONSENSUS_DIR:-$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/mtshv/consensus}"
 MODELS=(gpt claude gemini)
-SYNTHESIZER=gemini   # rotate it between projects: consensus synthesize <project> claude
 EFFORT=xhigh         # reasoning effort, the same for every model
 
 # ---- The panel ---------------------------------------------------------------------------
@@ -93,11 +92,11 @@ review() {
   in_parallel 20 false review_prompt 20-review-prompt.md
 }
 
-synthesize() {
-  local m=${1:-$SYNTHESIZER} o
+synthesize() {   # by the model named, or else the one whose turn it is
+  local m=${1:-$(next_synthesizer)} o
   [[ " ${MODELS[*]} " == *" $m "* ]] || die "unknown model '$m'; pick one of: ${MODELS[*]}"
   for o in "${MODELS[@]}"; do need "10-$o.md"; done
-  echo "Synthesis: $m"
+  if [[ -n ${1:-} ]]; then echo "Synthesis: $m"; else echo "Synthesis: $m (its turn: fewest syntheses so far)"; fi
   synthesis_prompt "$m" | ask "$m" "$P/30-consensus.md" false 30-synthesis-prompt.md &
   local pid=$!
   heartbeat "$m=$pid"
@@ -117,6 +116,17 @@ smoke_test() {
     printf '\n--- %s (%s)\n' "$m" "$(model_id "$m")"
     tail -n 6 "$LOGS/test-$m.txt"
   done
+}
+
+# Rotation, so no single model always has the last word: the panel model with the fewest
+# syntheses in any project (counted from 30-consensus*.md headers). Ties go in panel order.
+next_synthesizer() {
+  local m n best="" fewest=999999
+  for m in "${MODELS[@]}"; do
+    n=$(cat "$DIR"/*/30-consensus*.md 2>/dev/null | grep -c "^model: $(model_id "$m")$")
+    if ((n < fewest)); then best=$m; fewest=$n; fi
+  done
+  echo "$best"
 }
 
 # ---- Prompts: a template from _templates, then the inputs as labelled sections -----------
