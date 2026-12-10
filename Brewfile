@@ -62,6 +62,7 @@ cask 'telegram'
 cask 'telegram-desktop'     # Cross-platform Telegram, installs as 'Telegram Desktop.app'
 cask 'the-unarchiver'
 cask 'tiny-shield'          # App firewall and network monitor
+cask 'todoist-app'
 cask 'transmission'
 cask 'vlc'
 cask 'webstorm'
