@@ -26,6 +26,9 @@ brew 'powerlevel10k' # Prompt for Zsh
 cask '1password'
 cask 'alfred'
 cask 'antigravity-cli'      # Antigravity CLI agent
+cask 'claude'               # Claude desktop app
+cask 'cleanshot'            # Screenshots and screen recording
+cask 'crossover'            # Run Windows apps
 cask 'daisydisk'
 cask 'devutils'             # Offline developer toolbox
 cask 'discord'
@@ -33,16 +36,21 @@ cask 'figma'
 cask 'firefox'
 cask 'ghostty'              # Terminal emulator
 cask 'google-chrome'
+cask 'itsycal'              # Menu bar calendar
 cask 'obsidian'
+cask 'opera'
 cask 'postman'
 cask 'proxyman'             # Inspect network traffic
 cask 'slack'
 cask 'steam'
 cask 'sublime-text'         # Also the Git editor (subl -w)
-cask 'telegram'
+cask 'telegram'             # Telegram for macOS (native)
+cask 'telegram-desktop'     # Telegram Desktop (cross-platform), installs as 'Telegram Desktop.app'
+cask 'tor-browser'
 cask 'transmission'
 cask 'vlc'
 cask 'webstorm'
+cask 'whatsapp'
 cask 'zoom'
 
 # Fonts
