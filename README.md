@@ -16,6 +16,7 @@ Based on [mtshv's dotfiles](https://github.com/mtshv/dotfiles), which build on [
 | `git/config`, `git/ignore` | Git settings, and files Git ignores in every repo |
 | `git/gh-credential` | Git credential helper: hands Git the `gh` token of one GitHub account |
 | `examples/` | Templates for the local-only files below, with placeholders |
+| `.githooks/pre-push` | Leak check: blocks a push if an outgoing commit (changes or message) contains a private term |
 
 ## Public vs. local
 
@@ -28,6 +29,7 @@ work-related lives in local files that are never committed:
 | `~/.config/git/work.gitconfig` | Work commit identity (included by the file above) | `examples/work.gitconfig` |
 | `~/.zshrc.local` | Machine-only shell settings and secrets (loaded last by `.zshrc`) | `examples/zshrc.local` |
 | `~/.local/bin/gh` | `gh` wrapper that switches to the work account for work repos | `examples/gh` |
+| `~/.config/git/private-patterns` | Words the leak check blocks (one regex per line) | `examples/private-patterns` |
 
 `~/.local/bin/` comes first on `PATH`, so commands there win over Homebrew's.
 

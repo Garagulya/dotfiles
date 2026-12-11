@@ -56,6 +56,10 @@ brew bundle --file ./Brewfile
 # Install Node (LTS) through fnm; the first install becomes the default
 fnm install --lts
 
+# Turn on the leak check for this repo (.githooks/pre-push). It reads its
+# private word list from ~/.config/git/private-patterns (local only).
+git -C "$HOME/.dotfiles" config core.hooksPath .githooks
+
 # Create a projects directory
 mkdir -p "$HOME/repos"
 

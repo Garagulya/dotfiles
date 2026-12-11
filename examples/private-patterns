@@ -1,0 +1,12 @@
+# Template for ~/.config/git/private-patterns: local only, NEVER commit the real file.
+# Words the dotfiles pre-push check (.githooks/pre-push) blocks.
+#
+#   cp ~/.dotfiles/examples/private-patterns ~/.config/git/private-patterns
+#
+# Extended regex, case-insensitive, one per line (escape dots: \.).
+# Blank lines and # comments are ignored.
+workorg
+work\.example
+worklogin
+repos/work
+personal@example\.com

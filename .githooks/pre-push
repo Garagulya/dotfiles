@@ -1,0 +1,37 @@
+#!/bin/sh
+# Leak check: block a push if any outgoing commit (changes or message) contains a
+# private term. The terms live in a local file, never in this public repo:
+#   ~/.config/git/private-patterns   (template: examples/private-patterns)
+# Enabled per clone by: git config core.hooksPath .githooks   (fresh.sh does this)
+# Skip once, for a false alarm: git push --no-verify
+
+patterns="$HOME/.config/git/private-patterns"
+if [ ! -s "$patterns" ]; then
+  echo "leak-check: $patterns not found, push NOT checked" >&2
+  exit 0
+fi
+
+# Drop comments and blank lines (a blank pattern would match everything)
+list=$(mktemp) || exit 1
+trap 'rm -f "$list"' EXIT
+grep -v -E '^[[:space:]]*(#|$)' "$patterns" > "$list"
+[ -s "$list" ] || { echo "leak-check: no patterns in $patterns, push NOT checked" >&2; exit 0; }
+
+zero=0000000000000000000000000000000000000000
+status=0
+# Git sends one line per ref being pushed: <local ref> <local sha> <remote ref> <remote sha>
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue                      # deleting a remote ref
+  if [ "$remote_sha" != "$zero" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    set -- "$remote_sha..$local_sha"                          # only the new commits
+  else
+    set -- "$local_sha" --not --remotes                       # new ref, or remote tip not fetched
+  fi
+  hits=$(git log -p --format='%B' "$@" | grep -n -i -E -f "$list")
+  if [ -n "$hits" ]; then
+    echo "leak-check: push blocked, private terms in $local_ref:" >&2
+    echo "$hits" | sed 's/^/  /' >&2
+    status=1
+  fi
+done
+exit $status
