@@ -1,82 +1,60 @@
+# Everything this Mac installs through Homebrew and the App Store.
+# Install / update all:  brew bundle --file ~/.dotfiles/Brewfile
+# See what's missing:    brew bundle check --verbose --file ~/.dotfiles/Brewfile
+# Oh My Zsh already ships zsh-autosuggestions and zsh-syntax-highlighting;
+# Node versions come from fnm (no node / nvm here).
+
 # ==============================================================================
-# 1. BINARIES & CLI TOOLS
+# 1. COMMAND-LINE TOOLS
 # ==============================================================================
-brew 'bat'           # Enhanced cat with syntax highlighting
-brew 'eza'           # Modern ls replacement with colors and icons
-brew 'exiftool'      # Read and write photo/video metadata
-brew 'fd'            # Simple, fast alternative to 'find'
-brew 'ffmpeg'        # Audio/video conversion (includes ffprobe)
-brew 'fzf'           # Command-line fuzzy finder
+brew 'awscli'        # AWS command-line interface
 brew 'gh'            # GitHub CLI
 brew 'git'           # Distributed version control system
-brew 'mas'           # Mac App Store manager
-brew 'ripgrep'       # Better grep (faster, smarter)
-brew 'tlrc'          # Rust client for tldr (simplified man pages)
-brew 'whisper-cpp'   # Local speech-to-text
+brew 'mas'           # Mac App Store manager (needed for section 4)
 brew 'yt-dlp'        # Audio/video downloader
-brew 'zoxide'        # Smarter cd command that learns your habits
 
 # ==============================================================================
 # 2. DEVELOPMENT & SHELL
 # ==============================================================================
-brew 'cocoapods'     # iOS/macOS dependency manager
 brew 'fnm'           # Node.js version manager
-brew 'imagemagick'   # Image processing
+brew 'pnpm'          # JS package manager
 brew 'powerlevel10k' # Prompt for Zsh
-brew 'watchman'      # File watching for React Native
-brew 'yarn'          # JS package manager
 
 # ==============================================================================
 # 3. APPLICATIONS (CASKS)
 # ==============================================================================
 cask '1password'
-cask '1password-cli'        # 'op' command for 1Password
 cask 'alfred'
-cask 'android-studio'
 cask 'antigravity-cli'      # Antigravity CLI agent
-cask 'claude'               # AI assistant
-cask 'claude-code@latest'   # Claude Code CLI
-cask 'cleanshot'            # Screenshots and screen recording
-cask 'codex'                # OpenAI Codex CLI
-cask 'cork'                 # GUI companion app for Homebrew
 cask 'daisydisk'
 cask 'devutils'             # Offline developer toolbox
 cask 'discord'
-cask 'fantastical'
+cask 'figma'
 cask 'firefox'
-cask 'forklift'             # Dual-pane file manager and remote file client
 cask 'ghostty'              # Terminal emulator
 cask 'google-chrome'
-cask 'imageoptim'
-cask 'thaw'                 # Menu bar manager
-cask 'pearcleaner'          # Open-source Mac app uninstaller
+cask 'obsidian'
 cask 'postman'
 cask 'proxyman'             # Inspect network traffic
-cask 'send-to-kindle'
 cask 'slack'
-cask 'spotify'
 cask 'steam'
-cask 'sublime-text'
-cask 'tcp-viewer'           # TCP/UDP packet analyzer
+cask 'sublime-text'         # Also the Git editor (subl -w)
 cask 'telegram'
-cask 'telegram-desktop'     # Cross-platform Telegram, installs as 'Telegram Desktop.app'
-cask 'the-unarchiver'
-cask 'tiny-shield'          # App firewall and network monitor
-cask 'todoist-app'
 cask 'transmission'
 cask 'vlc'
 cask 'webstorm'
-cask 'whatsapp'
 cask 'zoom'
-cask 'zulu@17'              # Java 17 for React Native Android Dev
+
+# Fonts
+cask 'font-meslo-for-powerlevel10k' # Icons for the Powerlevel10k prompt
 
 # ==============================================================================
-# 5. MAC APP STORE
+# 4. MAC APP STORE (sign in to the App Store first)
 # ==============================================================================
-mas 'Amphetamine',    id: 937984704
-mas 'PhotoSort',      id: 6739038077
-mas 'Pixelmator Pro', id: 1289583905
-mas 'Remote Mouse',   id: 403195710
-mas 'Things',         id: 904280696
-mas 'Twingate',       id: 1501592214 # Work VPN/Access
-mas 'Xcode',          id: 497799835
+mas 'Amphetamine',     id: 937984704
+mas 'Bear',            id: 1091189122
+mas 'Kindle',          id: 302584613
+mas 'Pixelmator Pro',  id: 1289583905
+mas 'Remote Mouse',    id: 403195710
+mas 'Surfshark',       id: 1437809329
+mas 'Things',          id: 904280696
