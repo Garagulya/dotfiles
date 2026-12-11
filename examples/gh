@@ -1,0 +1,37 @@
+#!/bin/zsh -f
+# Template for ~/.local/bin/gh: local only, NEVER commit the real file.
+# A gh wrapper that uses the work GitHub account for work, and gh's active
+# account (set it with: gh auth switch -u PersonalLogin) for everything else.
+#
+#   cp ~/.dotfiles/examples/gh ~/.local/bin/gh && chmod 755 ~/.local/bin/gh
+#
+# Replace the three settings below. ~/.local/bin must come before Homebrew on
+# PATH (.zshrc does this), or the real gh runs instead of this wrapper.
+#
+# Work = inside work_dir, an argument mentioning work_org, or a repo with a work_org remote.
+# `gh auth ...` is never redirected, so account management behaves normally.
+
+work_account=WorkLogin          # work GitHub account (must be logged in to gh)
+work_org=workorg                # work GitHub organization, lowercase
+work_dir="$HOME/repos/work"     # folder that holds work repos
+
+real_gh=/opt/homebrew/bin/gh
+
+is_work() {
+  [[ "$1" == auth ]] && return 1
+  [[ "$PWD/" == "$work_dir/"* ]] && return 0
+  local a
+  for a in "$@"; do [[ "${a:l}" == *$work_org* ]] && return 0; done
+  git config --get-regexp '^remote\..*\.url$' 2>/dev/null | grep -qi "github\.com/$work_org/" && return 0
+  return 1
+}
+
+if is_work "$@"; then
+  token=$(env -u GH_TOKEN -u GITHUB_TOKEN "$real_gh" auth token --hostname github.com --user "$work_account" 2>/dev/null)
+  if [[ -n "$token" ]]; then
+    export GH_TOKEN="$token"
+  else
+    print -u2 "gh wrapper: gh has no login for $work_account"
+  fi
+fi
+exec "$real_gh" "$@"

@@ -14,17 +14,22 @@ Based on [mtshv's dotfiles](https://github.com/mtshv/dotfiles), which build on [
 | `.p10k.zsh` | Powerlevel10k prompt |
 | `.macos` | macOS settings (Dock, Finder, keyboard, languages). Not run automatically |
 | `git/config`, `git/ignore` | Git settings, and files Git ignores in every repo |
+| `git/gh-credential` | Git credential helper: hands Git the `gh` token of one GitHub account |
+| `examples/` | Templates for the local-only files below, with placeholders |
 
 ## Public vs. local
 
 This repo is public, so it holds only generic settings. Anything personal or
 work-related lives in local files that are never committed:
 
-| Local file | Holds |
-|---|---|
-| `~/.config/git/local.gitconfig` | Git identities and GitHub logins (included last by `git/config`) |
-| `~/.zshrc.local` | Machine-only shell settings and secrets (loaded last by `.zshrc`) |
-| `~/.local/bin/` | Machine-only commands; first on `PATH`, so they win over Homebrew's |
+| Local file | Holds | Template |
+|---|---|---|
+| `~/.config/git/local.gitconfig` | Git identities and GitHub logins, picked by folder and remote URL (included last by `git/config`) | `examples/local.gitconfig` |
+| `~/.config/git/work.gitconfig` | Work commit identity (included by the file above) | `examples/work.gitconfig` |
+| `~/.zshrc.local` | Machine-only shell settings and secrets (loaded last by `.zshrc`) | `examples/zshrc.local` |
+| `~/.local/bin/gh` | `gh` wrapper that switches to the work account for work repos | `examples/gh` |
+
+`~/.local/bin/` comes first on `PATH`, so commands there win over Homebrew's.
 
 Without the local Git file, Git refuses to commit (`user.useConfigOnly`) instead of guessing an identity.
 
@@ -49,7 +54,7 @@ Without the local Git file, Git refuses to commit (`user.useConfigOnly`) instead
    ~/.dotfiles/fresh.sh
    ```
 
-3. Restore the local files (see above) from their private backup.
+3. Restore the local files (see above) from their private backup, or create them from `examples/`: each template says where to copy it and what to replace.
 
 4. Log in to GitHub, once per account:
 

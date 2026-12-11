@@ -1,0 +1,13 @@
+# Template for ~/.zshrc.local: local only, NEVER commit the real file.
+# .zshrc loads it last, so it can override anything there.
+#
+#   cp ~/.dotfiles/examples/zshrc.local ~/.zshrc.local
+
+# cd into project folders from anywhere: `cd app` finds ~/repos/work/app
+# cdpath=(~/repos/work ~/repos)
+
+# Machine-only aliases
+# alias work='cd ~/repos/work'
+
+# Secrets (never in the public repo)
+# export SOME_API_KEY="..."

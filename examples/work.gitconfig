@@ -1,0 +1,6 @@
+# Template for ~/.config/git/work.gitconfig: local only, NEVER commit the real file.
+# Included by local.gitconfig for work repos. Identity only: logins are picked
+# by URL in local.gitconfig, and files included this way may not set remote URLs.
+[user]
+	name = WorkLogin
+	email = you@work.example

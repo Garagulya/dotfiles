@@ -1,0 +1,48 @@
+# Template for ~/.config/git/local.gitconfig: local only, NEVER commit the real file.
+# git/config includes it last, so it can override anything there.
+#
+#   cp ~/.dotfiles/examples/local.gitconfig ~/.config/git/local.gitconfig
+#   cp ~/.dotfiles/examples/work.gitconfig  ~/.config/git/work.gitconfig
+#
+# Then replace the placeholders:
+#   Personal Name, personal@example.com  your default commit identity
+#   PersonalLogin                        your personal GitHub account
+#   WorkOrg (and its lowercase workorg)  the work GitHub organization
+#   WorkLogin                            your work GitHub account
+#   ~/repos/work/                        the folder that holds work repos
+#
+# Each GitHub account must be logged in to gh first:
+#   gh auth login --hostname github.com --git-protocol https --web
+# (answer No to "Authenticate Git with your GitHub credentials?")
+#
+# Order matters: a later matching credential block resets the helper list
+# ("helper =") and wins, so keep the work blocks after the generic ones.
+
+# --- Default identity ---
+[user]
+	name = Personal Name
+	email = personal@example.com
+
+# --- HTTPS logins, picked by remote URL (tokens come from gh) ---
+[credential "https://github.com"]
+	helper =
+	helper = !~/.dotfiles/git/gh-credential PersonalLogin
+[credential "https://gist.github.com"]
+	helper =
+	helper = !~/.dotfiles/git/gh-credential PersonalLogin
+
+# Work organization. URL matching is case-sensitive: one block per spelling.
+[credential "https://github.com/WorkOrg"]
+	helper =
+	helper = !~/.dotfiles/git/gh-credential WorkLogin
+[credential "https://github.com/workorg"]
+	helper =
+	helper = !~/.dotfiles/git/gh-credential WorkLogin
+
+# --- Work commit identity: inside the work folder, or any repo with a work remote ---
+[includeIf "gitdir:~/repos/work/"]
+	path = ~/.config/git/work.gitconfig
+[includeIf "hasconfig:remote.*.url:https://github.com/WorkOrg/**"]
+	path = ~/.config/git/work.gitconfig
+[includeIf "hasconfig:remote.*.url:https://github.com/workorg/**"]
+	path = ~/.config/git/work.gitconfig
