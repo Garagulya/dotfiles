@@ -1,7 +1,6 @@
-# Listing (eza instead of ls)
-alias ls='eza'
-alias ll='eza -la --git --icons --group-directories-first'
-alias lt='eza --tree --level=2 --icons'
+# Loaded by Oh My Zsh from $ZSH_CUSTOM (= $DOTFILES).
+# Oh My Zsh already gives ll / la / l (ls variants) and the git plugin's aliases.
+# Local-only aliases go in ~/.zshrc.local.
 
 # Shell
 alias reload='exec zsh'
@@ -11,18 +10,3 @@ alias brewup='brew update && brew upgrade && brew cleanup'
 
 # Folders
 alias dotfiles='cd $DOTFILES'
-alias dev='cd $HOME/dev'
-
-# Claude Code: `claude` = work (~/.claude), `claude-personal` = personal.
-# Started in ~, Claude Code reads ~/.claude/settings.json as project settings,
-# so the work model, hooks and plugins override the personal ones.
-# --setting-sources user makes it read only the personal settings there.
-# In any other folder, repo settings still apply as usual.
-function claude-personal {
-  if [[ $PWD == $HOME ]]; then
-    CLAUDE_CONFIG_DIR=$HOME/.claude-personal command claude --setting-sources user "$@"
-  else
-    CLAUDE_CONFIG_DIR=$HOME/.claude-personal command claude "$@"
-  fi
-}
-alias claudia='claude-personal'

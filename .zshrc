@@ -10,19 +10,8 @@ fi
 # ENVIRONMENT VARIABLES
 # ==============================================================================
 
-# React Native Android: Azul Zulu JDK 17
-export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
-
-# Android SDK
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-export PATH="$PATH:$ANDROID_HOME/emulator"
-export PATH="$PATH:$ANDROID_HOME/platform-tools"
-
 # Path to your dotfiles
 export DOTFILES="$HOME/.dotfiles"
-
-# My own scripts (bin/ in the dotfiles)
-export PATH="$DOTFILES/bin:$PATH"
 
 # Locale (LANG sets every LC_* category)
 export LANG="en_US.UTF-8"
@@ -65,9 +54,8 @@ ZSH_CUSTOM="$DOTFILES"
 # Plugins (order matters: syntax-highlighting should be last)
 plugins=(
   git
-  fzf                     # trying out (Dec 2026); remove if I don't use Ctrl+R / Ctrl+T
-  zoxide                  # trying out (Dec 2026); remove if I don't use `z`
-  zsh-autosuggestions
+  zsh-autosuggestions     # bundled with Oh My Zsh
+  zsh-syntax-highlighting # bundled with Oh My Zsh
   zsh-syntax-highlighting
 )
 
@@ -118,18 +106,14 @@ esac
 # pnpm end
 
 # ==============================================================================
-# OBSIDIAN LIBRARY
+# USER BINARIES (keep last among PATH changes)
 # ==============================================================================
-# Weekly update of the docs in the Obsidian "library" vault (obsidian/library-sync.py).
-# It starts from the terminal because macOS lets background jobs create files in
-# iCloud Drive but not change them; the terminal app has that permission.
-# Skips at once (no Python started) if the last update was under 6.5 days ago.
-() {
-  local -a recent=( ~/.local/state/library-sync/last-success(N.mh-156) )
-  (( $#recent )) && return
-  nohup /usr/bin/python3 -I ~/.dotfiles/obsidian/library-sync.py \
-    </dev/null >>~/Library/Logs/library-sync.log 2>&1 &!
-}
+# ~/.local/bin holds commands installed per user, outside Homebrew: Claude Code's
+# own installer puts `claude` here, and local-only wrappers (e.g. a `gh` that picks
+# the GitHub account) must win over Homebrew's copies, so it goes first in PATH.
+# typeset -U keeps PATH entries unique, so `exec zsh` doesn't pile up duplicates.
+typeset -U path
+path=("$HOME/.local/bin" $path)
 
 # ==============================================================================
 # LOCAL/PRIVATE OVERRIDES

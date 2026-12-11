@@ -1,12 +1,21 @@
+# Generic Git settings (public). Symlinked to ~/.gitconfig by fresh.sh.
+# No identities or logins here: those live in ~/.config/git/local.gitconfig,
+# a local-only file included at the end (Git skips it silently if it's missing).
 [user]
-	name = mtshv
-	email = i.mityushev@gmail.com
+	useConfigOnly = true      # never guess an identity; refuse to commit without one
 [core]
 	excludesfile = ~/.dotfiles/git/ignore
 	editor = subl -w
 [init]
 	defaultBranch = main
 [pull]
-	ff = only
+	rebase = false            # git pull merges
 [push]
 	autoSetupRemote = true
+[alias]
+	# Show who this repo commits as and which GitHub account pushes
+	whoami = "!f() { echo \"author:  $(git config user.name) <$(git config user.email)>\"; url=$(git remote get-url origin 2>/dev/null) || { echo 'push as: (no origin remote)'; return 0; }; who=$(printf 'url=%s\\n\\n' \"$url\" | GIT_TERMINAL_PROMPT=0 git credential fill 2>/dev/null | sed -n 's/^username=//p'); echo \"push as: ${who:-(no login found)}\"; }; f"
+
+# Keep last: local identities and logins override everything above
+[include]
+	path = ~/.config/git/local.gitconfig

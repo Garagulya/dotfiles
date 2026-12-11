@@ -41,13 +41,6 @@ if [ -f "$HOME/.p10k.zsh" ] && [ ! -L "$HOME/.p10k.zsh" ]; then
 fi
 ln -sf "$HOME/.dotfiles/.p10k.zsh" "$HOME/.p10k.zsh"
 
-# Same for the SSH config
-mkdir -p "$HOME/.ssh"
-if [ -f "$HOME/.ssh/config" ] && [ ! -L "$HOME/.ssh/config" ]; then
-  mv "$HOME/.ssh/config" "$HOME/.ssh/config.backup"
-fi
-ln -sf "$HOME/.dotfiles/ssh/config" "$HOME/.ssh/config"
-
 # Same for the git config
 if [ -f "$HOME/.gitconfig" ] && [ ! -L "$HOME/.gitconfig" ]; then
   mv "$HOME/.gitconfig" "$HOME/.gitconfig.backup"
@@ -64,7 +57,8 @@ brew bundle --file ./Brewfile
 fnm install --lts
 
 # Create a projects directory
-mkdir -p "$HOME/dev"
+mkdir -p "$HOME/repos"
 
-# Set macOS preferences last; Dock and Finder restart when it finishes
-source ./.macos
+# macOS preferences are NOT applied automatically: .macos clears the Dock,
+# remaps Cmd+Space and restarts Dock/Finder. Review it, then run it yourself.
+echo "Done. To apply macOS preferences, review .macos, then run: bash ~/.dotfiles/.macos"
