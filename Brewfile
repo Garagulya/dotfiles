@@ -24,7 +24,7 @@ brew 'powerlevel10k' # Prompt for Zsh
 # 3. APPLICATIONS (CASKS)
 # ==============================================================================
 cask '1password'
-cask 'alfred'
+cask 'alfred@5'             # Pinned to v5 (licensed); v6 is a paid upgrade
 cask 'antigravity-cli'      # Antigravity CLI agent
 cask 'claude'               # Claude desktop app
 cask 'cleanshot'            # Screenshots and screen recording
