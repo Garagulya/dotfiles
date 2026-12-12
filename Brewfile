@@ -11,7 +11,6 @@ brew 'awscli'        # AWS command-line interface
 brew 'gh'            # GitHub CLI
 brew 'git'           # Distributed version control system
 brew 'mas'           # Mac App Store manager (needed for section 4)
-brew 'yt-dlp'        # Audio/video downloader
 
 # ==============================================================================
 # 2. DEVELOPMENT & SHELL
